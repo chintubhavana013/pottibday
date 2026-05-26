@@ -1,0 +1,332 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>potti bday ❤️</title>
+
+<style>
+section {
+opacity: 0;
+transform: translateY(60px);
+transition: all 1.2s ease;
+}
+
+section.show {
+opacity: 1;
+transform: translateY(0);
+}
+html {
+scroll-behavior: smooth;
+}
+body {
+margin: 0;
+font-family: Arial;
+overflow-x: hidden;
+background: #0b0b0f;
+color: white;
+}
+
+/* cinematic gradient base */
+body::before {
+content: "";
+position: fixed;
+inset: 0;
+background: radial-gradient(circle at top, #2a1a3f, #0b0b0f, black);
+z-index: -2;
+}
+
+/* subtle texture */
+body::after {
+content: "";
+position: fixed;
+inset: 0;
+background: url("https://www.transparenttextures.com/patterns/stardust.png");
+opacity: 0.2;
+z-index: -1;
+}
+
+
+/* SCENES */
+section {
+min-height: 100vh;
+display: flex;
+justify-content: center;
+align-items: center;
+flex-direction: column;
+text-align: center;
+padding: 40px;
+opacity: 0;
+transform: translateY(40px);
+transition: all 1.5s ease;
+}
+
+section.show {
+opacity: 1;
+transform: translateY(0);
+}
+
+/* HERO */
+.hero {
+position: relative;
+background: linear-gradient(rgba(0,0,0,0.4), rgba(0,0,0,0.9)),
+url('p2.JPEG') center/cover no-repeat;
+height: 100vh;
+
+display: flex;
+justify-content: center;
+align-items: center;
+flex-direction: column;
+
+text-align: center;
+}
+.overlay {
+position: absolute;
+inset: 0;
+background: rgba(0,0,0,0.6);
+}
+
+.hero h1 {
+font-size: 48px;
+z-index: 2;
+margin: 0;
+transform: translateY(10px);
+}
+.hero button {
+z-index: 2;
+margin-top: 20px;
+padding: 12px 25px;
+border-radius: 25px;
+border: none;
+cursor: pointer;
+}
+
+/* TYPEWRITER */
+.typewriter {
+border-right: 2px solid white;
+white-space: nowrap;
+overflow: hidden;
+width: 0;
+animation: typing 4s steps(45, end) forwards;
+}
+
+@keyframes typing {
+from { width: 0; }
+to { width: 100%; }
+}
+@keyframes fall {
+to {
+transform: translateY(120vh);
+opacity: 0;
+}
+}
+/* GALLERY */
+.gallery {
+display: grid;
+grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+gap: 15px;
+width: 90%;
+}
+
+.gallery img {
+width: 100%;
+border-radius: 15px;
+transition: transform 0.4s;
+}
+
+.gallery img:hover {
+transform: scale(1.08);
+}
+
+/* VIDEO */
+video {
+width: 80%;
+border-radius: 15px;
+box-shadow: 0 0 20px rgba(255,255,255,0.2);
+}
+
+/* FLOATING HEARTS */
+.heart {
+position: fixed;
+color: pink;
+font-size: 20px;
+animation: floatUp 6s linear infinite;
+opacity: 0.7;
+}
+
+@keyframes floatUp {
+0% { transform: translateY(100vh); opacity: 0; }
+30% { opacity: 1; }
+100% { transform: translateY(-10vh); opacity: 0; }
+}
+
+/* FINAL SCREEN */
+.final {
+background: radial-gradient(circle, #111, black);
+}
+
+button {
+background: white;
+color: black;
+}
+</style>
+</head>
+
+<body>
+
+<!-- MUSIC -->
+<audio id="music" loop>
+<source src="ost.MP3" type="audio/mpeg">
+</audio>
+
+<!-- HERO -->
+<section class="hero show">
+<div class="overlay"></div>
+<h1>Happy Birthday Potti❤️</h1>
+<h7> hope you will like this😁😒
+</h7>
+<button onclick="startExperience()">Start Journey ✨</button>
+</section>
+
+<!-- MESSAGE -->
+<section>
+<h2>
+Dear APPALAMMA, lately i realize no one can me you... 
+i know we don't communicate much but you always there for me,may be this is called as sibling things..
+i promise i will there for you no matter what is the situation is!!🥹
+i will there for you💟
+i care for you❤️‍🩹
+i love you❤️
+i will definitely irritate you....you are born to bare me pandhikokku... lots of love
+</h2>
+<h1>
+ 
+HAPPY BDAY "TWINAKKAMMA"!! 😘😭❤️
+</h1>
+</section>
+
+<!-- VIDEO -->
+<section>
+<h2>moments💖</h2>
+<video controls>
+<source src="v.MP4" type="video/mp4">
+</video>
+</section>
+
+<!-- GALLERY -->
+<section>
+<h2>Memories 📸</h2>
+<div class="gallery">
+<img src="p5.JPEG">
+<img src="p3.JPEG">
+<img src="p4.JPEG">
+<img src="p1.JPEG">
+
+<img src="p6.JPEG">
+<img src="p7.JPEG">
+
+
+
+</div>
+</section>
+
+<!-- FINAL -->
+<section class="final" id="finalScene">
+<h1>once again Happy Birthday, Potti❤️</h1>
+<p>You don’t need a perfect day… you deserve a perfect life ani sollu veyya kani..you deserves whole world!! life la neekante neeku uedhi ekkuva kadhu so don't lose yourself be a queen my girl...inkem cheppa coz you are too good than me so anthe happy putinarojuuuu.... enjoyyy!!💕💕
+</p>
+<button onclick="revealSurprise()" style="margin-top:20px; padding:10px 20px; border:none; border-radius:20px; cursor:pointer;">
+Open Surprise 🎁
+</button>
+<div id="surpriseBox" style="display:none; margin-top:20px;">
+<h2>❤️ Potti</h2>
+<p style="max-width:600px;">
+You don’t realize it, but you make life lighter just by being in it.</p>
+</div>
+</section>
+
+<script>
+const sections = document.querySelectorAll("section");
+
+const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+        if (entry.isIntersecting) {
+            entry.target.classList.add("show");
+
+            if (entry.target.classList.contains("hero")) {
+                startExperience();
+            }
+        }
+    });
+}, { threshold: 0.4 });
+
+sections.forEach(sec => observer.observe(sec));
+
+function startExperience() {
+const music = document.getElementById("music");
+music.volume = 0;
+music.play();
+
+let vol = 0;
+let fade = setInterval(() => {
+    if (vol < 1) {
+        vol += 0.05;
+        music.volume = vol;
+    } else {
+        clearInterval(fade);
+    }
+}, 200);
+
+spawnHearts();
+}
+
+function spawnHearts() {
+setInterval(() => {
+const heart = document.createElement("div");
+heart.classList.add("heart");
+heart.innerHTML = "❤";
+heart.style.left = Math.random() * 100 + "vw";
+heart.style.fontSize = (15 + Math.random() * 20) + "px";
+document.body.appendChild(heart);
+
+setTimeout(() => heart.remove(), 6000);
+}, 400);
+}
+
+/* FINAL SCENE DELAY */
+setTimeout(() => {
+const finalScene = document.getElementById("finalScene");
+if(finalScene){
+finalScene.innerHTML = `
+<h1 style="font-size:42px; text-shadow:0 0 20px white;">
+once again, Happy Birthday Potti ❤️
+</h1>
+
+<p style="opacity:0.8; max-width:600px;">
+</p>
+`;
+finalScene.style.background = "black";
+}
+}, 2000);
+function revealSurprise() {
+const box = document.getElementById("surpriseBox");
+box.style.display = "block";
+
+/* simple confetti effect */
+for (let i = 0; i < 30; i++) {
+const confetti = document.createElement("div");
+confetti.innerHTML = "🎉";
+confetti.style.position = "fixed";
+confetti.style.left = Math.random() * 100 + "vw";
+confetti.style.top = "-10vh";
+confetti.style.fontSize = "20px";
+confetti.style.animation = "fall 3s linear forwards";
+document.body.appendChild(confetti);
+
+setTimeout(() => confetti.remove(), 3000);
+}
+}
+
+</script>
+
+</body>
+</html>
